@@ -1,1 +1,2 @@
 Persist Intraday entry state and evaluate automatic exits in the scheduled price-sync function so trade rules run independently of open browser sessions.
+Store chat reports separately from public messages, restrict review to admins in the database, and provide an admin moderation screen so unsafe posts can be removed.

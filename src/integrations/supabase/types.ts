@@ -94,6 +94,42 @@ export type Database = {
         }
         Relationships: []
       }
+      chat_message_reports: {
+        Row: {
+          created_at: string
+          details: string
+          id: string
+          message_id: string
+          reason: string
+          reporter_client_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details?: string
+          id?: string
+          message_id: string
+          reason: string
+          reporter_client_id: string
+        }
+        Update: {
+          created_at?: string
+          details?: string
+          id?: string
+          message_id?: string
+          reason?: string
+          reporter_client_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_message_reports_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "chat_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       chat_messages: {
         Row: {
           client_id: string
