@@ -26,6 +26,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -64,6 +65,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           content?: string
@@ -100,6 +102,7 @@ export type Database = {
           message: string
           nickname: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -127,6 +130,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           icon?: string
@@ -170,6 +174,7 @@ export type Database = {
           updated_at: string
           yahoo_symbol: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_price: number
@@ -230,6 +235,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           category_id?: string | null
@@ -286,6 +292,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -326,6 +333,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -362,6 +370,7 @@ export type Database = {
           updated_at: string
           yahoo_symbol: string | null
         }
+        ComputedFields: never
         Insert: {
           allocation: string
           created_at?: string
@@ -409,6 +418,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -428,7 +438,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      cleanup_old_chat_messages: { Args: never; Returns: undefined }
+      cleanup_old_chat_messages: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
