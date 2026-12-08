@@ -1,7 +1,8 @@
+import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { AdminLayout } from '@/components/AdminLayout';
 
-const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
+const Section = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="space-y-3 border-b border-border py-6 last:border-b-0">
     <h2 className="text-lg font-semibold text-foreground">{title}</h2>
     <div className="space-y-3 text-sm leading-7 text-muted-foreground">{children}</div>

@@ -1,7 +1,8 @@
+import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { AdminLayout } from '@/components/AdminLayout';
 
-const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
+const Section = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="space-y-3 border-b border-border py-6 last:border-b-0">
     <h2 className="text-lg font-semibold text-foreground">{title}</h2>
     <div className="space-y-3 text-sm leading-7 text-muted-foreground">{children}</div>
@@ -32,7 +33,8 @@ export default function PrivacyPage() {
           </p>
           <p>
             Your nickname is saved in this browser for up to one year. The chat device identifier and the list of people you block
-            remain in this browser until you reset your chat profile or clear its storage. Blocking only hides that sender on this device.
+            remain in this browser until you reset your chat profile or clear its storage. Your chat-rules acceptance is also saved locally.
+            Blocking only hides that sender on this device.
           </p>
           <p>
             Subscriber accounts use an email address and password to sign in and manage access. The email address is also kept in

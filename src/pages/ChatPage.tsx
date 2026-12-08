@@ -396,7 +396,7 @@ export default function ChatPage() {
         </form>
       </div>
 
-      <Dialog open={askNick} onOpenChange={(o) => { if (!o && !nickname) return; setAskNick(o); }}>
+      <Dialog open={askNick} onOpenChange={(o) => { if (!o && (!nickname || !guidelinesAccepted)) return; setAskNick(o); }}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>{nickname ? 'Confirm your chat profile' : 'Join Community Chat'}</DialogTitle>

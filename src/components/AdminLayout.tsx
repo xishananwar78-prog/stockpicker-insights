@@ -13,7 +13,8 @@ import {
   Lock,
   User,
   Users,
-  ExternalLink
+  ExternalLink,
+  ShieldAlert,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Logo } from '@/components/Logo';
@@ -168,6 +169,15 @@ function CustomMenuItems({ onClick }: { onClick?: () => void }) {
   );
 }
 
+function LegalLinks({ onClick }: { onClick?: () => void }) {
+  return (
+    <div className="flex items-center gap-4 px-3 text-xs text-muted-foreground">
+      <Link to="/privacy" onClick={onClick} className="transition-colors hover:text-foreground">Privacy</Link>
+      <Link to="/terms" onClick={onClick} className="transition-colors hover:text-foreground">Terms & Guidelines</Link>
+    </div>
+  );
+}
+
 function SidebarComponent() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -212,6 +222,12 @@ function SidebarComponent() {
               label="Subscribers"
               icon={Users}
               isActive={location.pathname === '/admin/subscribers'}
+            />
+            <NavItem
+              href="/admin/chat-reports"
+              label="Chat reports"
+              icon={ShieldAlert}
+              isActive={location.pathname === '/admin/chat-reports'}
             />
             <ManageMenuDialog />
             <ManagePopupDialog />
@@ -259,6 +275,7 @@ function SidebarComponent() {
           </p>
           <p className="text-sm font-medium text-foreground">v1.0</p>
         </div>
+        <LegalLinks />
       </div>
     </aside>
   );
@@ -322,6 +339,13 @@ function MobileHeader() {
                     isActive={location.pathname === '/admin/subscribers'}
                     onClick={() => setIsOpen(false)}
                   />
+                  <NavItem
+                    href="/admin/chat-reports"
+                    label="Chat reports"
+                    icon={ShieldAlert}
+                    isActive={location.pathname === '/admin/chat-reports'}
+                    onClick={() => setIsOpen(false)}
+                  />
                   <ManageMenuDialog />
                   <ManagePopupDialog />
                 </div>
@@ -361,6 +385,9 @@ function MobileHeader() {
                   Login
                 </Button>
               )}
+            </div>
+            <div className="pb-4">
+              <LegalLinks onClick={() => setIsOpen(false)} />
             </div>
           </SheetContent>
         </Sheet>
